@@ -3,10 +3,7 @@ package paterns;
 import paterns.AbstractFactory.AbstactGuns;
 import paterns.AbstractFactory.Guns;
 import paterns.AbstractFactory.SpeciesGuns;
-import paterns.Builder.DangerZoneSkins;
-import paterns.Builder.SkinsBuilder;
-import paterns.Builder.SkinsDirector;
-import paterns.Builder.skins;
+import paterns.Builder.*;
 import paterns.Factory.Player;
 import paterns.Factory.SiteFactory;
 import paterns.Factory.SiteType;
@@ -56,10 +53,10 @@ public class Activation {
         skins skins = SkinsDirector.getskins();
         System.out.println("Danger zone skins: " + skins );
 
-        SkinsBuilder skinsBuilder1 = new DangerZoneSkins();
+        SkinsBuilder skinsBuilder1 = new Train2021();
         SkinsDirector SkinsDirector1 = new SkinsDirector(skinsBuilder1);
         SkinsDirector1.getSkinsBuilder();
-        skins skins1 = SkinsDirector.getskins();
+        skins skins1 = SkinsDirector1.getskins();
         System.out.println("Train2021 skins: " + skins1 );
 
         System.out.println("--- Prototype ----");
