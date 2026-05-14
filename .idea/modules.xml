@@ -3,6 +3,8 @@
   <component name="ProjectModuleManager">
     <modules>
       <module fileurl="file://$PROJECT_DIR$/Travel patterns_lab1.iml" filepath="$PROJECT_DIR$/Travel patterns_lab1.iml" />
+      <module fileurl="file://$PROJECT_DIR$/lab4_lambdas/lab4_lambdas.iml" filepath="$PROJECT_DIR$/lab4_lambdas/lab4_lambdas.iml" />
+      <module fileurl="file://$PROJECT_DIR$/lab5/lab5.iml" filepath="$PROJECT_DIR$/lab5/lab5.iml" />
     </modules>
   </component>
 </project>
