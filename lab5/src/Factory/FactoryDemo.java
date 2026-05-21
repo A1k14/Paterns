@@ -4,22 +4,22 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.function.Supplier;
 
-interface Shape { void draw(); }
-class Circle implements Shape { public void draw() { System.out.println("Малюємо коло"); } }
-class Square implements Shape { public void draw() { System.out.println("Малюємо квадрат"); } }
+interface Document { void print(); }
+class PDFDocument implements Document { public void print() { System.out.println("Printing PDF file..."); } }
+class WordDocument implements Document { public void print() { System.out.println("Printing Word file..."); } }
 
 public class FactoryDemo {
     public static void main(String[] args) {
-        System.out.println("Функціональний Фабричний метод");
+        System.out.println(">>> Functional Factory Pattern <<<");
 
-        Map<String, Supplier<Shape>> shapeFactory = new HashMap<>();
-        shapeFactory.put("circle", Circle::new);
-        shapeFactory.put("square", Square::new);
+        Map<String, Supplier<Document>> documentRegistry = new HashMap<>();
+        documentRegistry.put("pdf", PDFDocument::new);
+        documentRegistry.put("word", WordDocument::new);
 
-        Shape myCircle = shapeFactory.get("circle").get();
-        Shape mySquare = shapeFactory.get("square").get();
+        Document doc1 = documentRegistry.get("pdf").get();
+        Document doc2 = documentRegistry.get("word").get();
 
-        myCircle.draw();
-        mySquare.draw();
+        doc1.print();
+        doc2.print();
     }
 }

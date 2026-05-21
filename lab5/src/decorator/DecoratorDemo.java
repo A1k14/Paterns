@@ -4,17 +4,19 @@ import java.util.function.Function;
 
 public class DecoratorDemo {
     public static void main(String[] args) {
-        System.out.println("Функціональний декоратор");
+        System.out.println("--- Патерн Декоратор (Функціональний підхід) ---");
 
-        Function<String, String> baseText = text -> text;
-        Function<String, String> upperCaseDecorator = String::toUpperCase;
-        Function<String, String> htmlBoldDecorator = text -> "<b" + text + "</b";
+        Function<String, String> defaultString = s -> s;
+        Function<String, String> addAsterisks = s -> "*** " + s + " ***";
+        Function<String, String> toLowerCase = String::toLowerCase;
 
-        Function<String, String> decoratedText = baseText
-                .andThen(upperCaseDecorator)
-                .andThen(htmlBoldDecorator);
+        // Ланцюжок декораторів
+        Function<String, String> pipeline = defaultString
+                .andThen(addAsterisks)
+                .andThen(toLowerCase);
 
-        System.out.println("Оригінал: design patterns");
-        System.out.println("Декоровано: " + decoratedText.apply("design patterns"));
+        String input = "Design Patterns in Java";
+        System.out.println("Вхідний рядок: " + input);
+        System.out.println("Результат після декорування: " + pipeline.apply(input));
     }
 }

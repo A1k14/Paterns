@@ -1,28 +1,30 @@
 package around;
 import java.util.function.Consumer;
 
-class Resourse {
-    private Resourse() { System.out.println("Відкриття з'єднання з ресурсом..."); }
-    public void operate() { System.out.println("Виконання операцій з даними..."); }
-    private void close() { System.out.println("Безпечне закриття ресурсу."); }
+class DatabaseConnection {
+    private DatabaseConnection() { System.out.println("--> Ініціалізація з'єднання з БД"); }
+    
+    public void executeQuery() { System.out.println("--> Обробка SQL запиту..."); }
+    
+    private void disconnect() { System.out.println("--> З'єднання закрито."); }
 
-    public static void use(Consumer<Resourse> block) {
-        Resourse resourse = new Resourse();
+    public static void runWithResource(Consumer<DatabaseConnection> action) {
+        DatabaseConnection db = new DatabaseConnection();
         try {
-            block.accept(resourse);
+            action.accept(db);
         } finally {
-            resourse.close();
+            db.disconnect();
         }
     }
 }
 
 public class ExecuteAroundDemo {
     public static void main(String[] args) {
-        System.out.println("Патерн Execute Around");
+        System.out.println("=== Демонстрація Execute Around ===");
 
-        Resourse.use(resourse -> {
-            resourse.operate();
-            System.out.println("Додаткова робота клієнта...");
+        DatabaseConnection.runWithResource(db -> {
+            db.executeQuery();
+            System.out.println("--> Додаткова обробка результатів клієнтом");
         });
     }
 }
